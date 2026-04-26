@@ -25,7 +25,9 @@ mongoose
     .catch((err) => console.log("NOT CONNECTED TO NETWORK", err))
 
 app.use('/', Routes);
-
+app.get('/', (req, res) => {
+  res.status(200).send('OK');
+});
 app.listen(PORT, () => {
     console.log(`Server started at port no. ${PORT}`)
 })
